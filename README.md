@@ -1,36 +1,59 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Breathing Diary 🌬️
 
-## Getting Started
+Кроссплатформенное веб-приложение (PWA) для ведения дневника дыхательных практик с возможностью анализа данных и выгрузки отчетов.
 
-First, run the development server:
+## 📖 О проекте
+Приложение создано как инструмент для клиентов инструктора по дыхательным практикам. Оно позволяет фиксировать показатели до и после практики (КП, давление, пульс, HRV), добавлять комментарии и просматривать статистику в виде календаря.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+**Основные возможности:**
+- **Авторизация и безопасность**: регистрация и вход через Supabase Auth, защита данных на уровне строк (Row Level Security).
+- **Календарь записей**: интуитивный интерфейс для внесения и редактирования данных за любой день.
+- **Быстрая запись**: возможность создать запись в один клик с текущей датой и временем.
+- **Роли пользователей**: обычные пользователи видят только свои записи, администраторы — управляют справочниками практик и событий.
+- **Экспорт данных**: выгрузка записей за выбранный период в формате CSV (совместим с Excel и Google Таблицами).
+- **PWA (Progressive Web App)**: устанавливается на экран "Домой" на Android и iOS, работает как нативное приложение.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🛠️ Технологический стек
+- **Фреймворк**: [Next.js 16](https://nextjs.org/) (App Router, Turbopack)
+- **Язык**: TypeScript
+- **Стили**: Tailwind CSS
+- **База данных и Auth**: Supabase (PostgreSQL + RLS)
+- **PWA**: Serwist (Service Worker, офлайн-кэширование)
+- **Хостинг**: TatNet Apps (Российский облачный провайдер)
+- **Разработка**: Ваиб-кодинг (AI-assisted development)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🚀 Быстрый старт (локально)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Клонируйте репозиторий:
+   ```bash
+   git clone https://github.com/EkaterinaJF/breathing-diary.git
+   cd breathing-diary
+2. Установите зависимости:
+    npm install
+3. Создайте файл .env.local в корне и добавьте ключи Supabase:
+    NEXT_PUBLIC_SUPABASE_URL=ваш_url
+    NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=ваш_ключ
+4. Запустите сервер разработки:
+    npm run dev
+5. Для проверки production-сборки (PWA):
+    npm run build
+    npm run start   
 
-## Learn More
+🌐 Демо
+Приложение доступно в продакшене: https://breathing-diary.tatnet.app
 
-To learn more about Next.js, take a look at the following resources:
+📂 Структура базы данных (Supabase)
+profiles: профили пользователей (роли, ФИО).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+entries: записи дневника (дата, время, показатели до/после, комментарии).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+practices: справочник дыхательных практик.
 
-## Deploy on Vercel
+events: справочник событий.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+measurements: динамика веса и роста.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+🤖 Роль ИИ в разработке
+Проект реализован в формате "vibe-coding": архитектура, структура базы данных и код были спроектированы в тесном взаимодействии с LLM (Claude). Это позволило руководителю проекта (PM) выступить в роли архитектора и разработчика, быстро пройдя путь от идеи до деплоя.
+
+Проект создан в учебно-практических целях и для портфолио.
