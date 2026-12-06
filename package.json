@@ -1,6 +1,7 @@
 {
   "name": "breathing-diary",
   "version": "0.1.0",
+  "packageManager": "npm@11.20.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
