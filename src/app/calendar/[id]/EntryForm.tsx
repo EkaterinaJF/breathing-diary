@@ -54,9 +54,9 @@ export default function EditEntryPage() {
   const input = "w-full border rounded-lg p-2 text-sm"
 
   return (
-    <main className="min-h-screen bg-gray-50 p-4">
+    <main className="min-h-screen bg-violet-100 p-4">
       <div className="max-w-md mx-auto space-y-3 bg-white rounded-2xl shadow-sm p-4">
-        <h1 className="text-xl font-bold">Запись</h1>
+        <h1 className="text-xl text-purple-950 font-bold">Запись</h1>
         <input type="date" value={entry.date || ''} onChange={e => update('date', e.target.value)} className={input} />
         <input type="time" value={entry.time || ''} onChange={e => update('time', e.target.value)} className={input} />
         <input placeholder="Длительность" value={entry.duration || ''} onChange={e => update('duration', e.target.value)} className={input} />
