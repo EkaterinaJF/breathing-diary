@@ -60,7 +60,7 @@ export default function CalendarView() {
 
   const { data, error } = await supabase
     .from('entries')
-    .select('*, events(name), practices(name)')
+    .select('*, events(name)')
     .gte('date', exportFrom)
     .lte('date', exportTo)
     .order('date', { ascending: true })
@@ -70,7 +70,7 @@ export default function CalendarView() {
   if (!data || data.length === 0) { alert('За этот период нет записей'); return }
 
   const headers = [
-    'Дата', 'Время', 'Длительность', 'Событие', 'Практика',
+    'Дата', 'Время', 'Длительность', 'Событие', 
     'КП до', 'Давление до', 'Пульс до', 'HRV до',
     'КП после', 'Давление после', 'Пульс после', 'HRV после',
     'Комментарий'
@@ -80,7 +80,6 @@ export default function CalendarView() {
     e.date.split('-').reverse().join('.'), 
     e.time ? String(e.time).slice(0, 5) : '',     e.duration_minutes ? `${Math.floor(e.duration_minutes / 60)}ч ${e.duration_minutes % 60}мин` : '',
     e.events?.name || e.event_custom_text || '',
-    e.practices?.name || '',
     e.kp_before ?? '', e.pressure_before ?? '', e.pulse_before ?? '', e.hrv_before ?? '',
     e.kp_after ?? '', e.pressure_after ?? '', e.pulse_after ?? '', e.hrv_after ?? '',
     e.notes || ''

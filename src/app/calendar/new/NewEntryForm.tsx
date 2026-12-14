@@ -11,7 +11,6 @@ export default function NewEntryForm() {
     practice_id: '', kp_before: '', pressure_before: '', pulse_before: '', hrv_before: '',
     kp_after: '', pressure_after: '', pulse_after: '', hrv_after: '', notes: '',
   })
-  const [practices, setPractices] = useState<{id:string;name:string}[]>([])
   const [events, setEvents] = useState<{id:string;name:string}[]>([])
   const [message, setMessage] = useState('')
 
@@ -19,7 +18,6 @@ export default function NewEntryForm() {
     const d = searchParams.get('date') || new Date().toISOString().split('T')[0]
     const t = new Date().toTimeString().slice(0, 5)
     setForm(prev => ({ ...prev, date: d, time: t }))
-    supabase.from('practices').select('id,name').eq('is_active', true).then(({ data }) => setPractices(data || []))
     supabase.from('events').select('id,name').eq('is_active', true).then(({ data }) => setEvents(data || []))
   }, [searchParams])
 
@@ -38,7 +36,6 @@ export default function NewEntryForm() {
       duration_minutes: (Number(form.duration_hours) * 60) + Number(form.duration_minutes) || null,
       event_id: form.event_id || null,
       event_custom_text: form.event_id ? null : (form.event_custom_text || null),
-      practice_id: form.practice_id || null,
       kp_before: form.kp_before ? Number(form.kp_before) : null,
       pressure_before: form.pressure_before ? Number(form.pressure_before) : null,
       pulse_before: form.pulse_before ? Number(form.pulse_before) : null,
@@ -90,11 +87,6 @@ export default function NewEntryForm() {
         {!form.event_id && (
           <input placeholder="Своё событие" value={form.event_custom_text} onChange={e => update('event_custom_text', e.target.value)} className={input} />
         )}
-
-        <select value={form.practice_id} onChange={e => update('practice_id', e.target.value)} className={input}>
-          <option value="">— практика —</option>
-          {practices.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}
-        </select>
 
         <p className="text-xs text-gray-500">До</p>
         <div className="grid grid-cols-2 gap-2">

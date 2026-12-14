@@ -35,7 +35,6 @@ export default function EditEntryPage() {
       duration_minutes: (Number(entry.duration_hours) * 60) + Number(entry.duration_minutes) || null,
       event_id: entry.event_id || null,
       event_custom_text: entry.event_custom_text || null,
-      practice_id: entry.practice_id || null,
       kp_before: entry.kp_before || null,
       pressure_before: entry.pressure_before || null,
       pulse_before: entry.pulse_before || null,
