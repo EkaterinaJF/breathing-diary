@@ -200,22 +200,39 @@ export default function CalendarView() {
             className="bg-white rounded-2xl shadow-sm p-4 space-y-1 cursor-pointer hover:shadow-md"
           >
             <p className="font-semibold text-purple-950">{e.time || '—'} · {e.events?.name || e.event_custom_text || 'Событие'}</p>
-            <p className="text-sm text-purple-800">
-              До: {[
-                e.kp_before !== null ? `КП ${e.kp_before}` : null,
-                e.pressure_before !== null ? `давл. ${e.pressure_before}` : null,
-                e.pulse_before !== null ? `пульс ${e.pulse_before}` : null,
-                e.hrv_before !== null ? `HRV ${e.hrv_before}` : null,
-              ].filter(Boolean).join(', ') || '—'}
-            </p>
-            <p className="text-sm text-purple-800">
-              После: {[
-                e.kp_after !== null ? `КП ${e.kp_after}` : null,
-                e.pressure_after !== null ? `давл. ${e.pressure_after}` : null,
-                e.pulse_after !== null ? `пульс ${e.pulse_after}` : null,
-                e.hrv_after !== null ? `HRV ${e.hrv_after}` : null,
-              ].filter(Boolean).join(', ') || '—'}
-            </p>
+
+            {[
+              e.kp_before !== null ? `КП ${e.kp_before}` : null,
+              e.pressure_before !== null ? `давл. ${e.pressure_before}` : null,
+              e.pulse_before !== null ? `пульс ${e.pulse_before}` : null,
+              e.hrv_before !== null ? `HRV ${e.hrv_before}` : null,
+            ].some(Boolean) && (
+              <p className="text-sm text-purple-800">
+                До: {[
+                  e.kp_before !== null ? `КП ${e.kp_before}` : null,
+                  e.pressure_before !== null ? `давл. ${e.pressure_before}` : null,
+                  e.pulse_before !== null ? `пульс ${e.pulse_before}` : null,
+                  e.hrv_before !== null ? `HRV ${e.hrv_before}` : null,
+                ].filter(Boolean).join(', ')}
+              </p>
+            )}
+
+            {[
+              e.kp_after !== null ? `КП ${e.kp_after}` : null,
+              e.pressure_after !== null ? `давл. ${e.pressure_after}` : null,
+              e.pulse_after !== null ? `пульс ${e.pulse_after}` : null,
+              e.hrv_after !== null ? `HRV ${e.hrv_after}` : null,
+            ].some(Boolean) && (
+              <p className="text-sm text-purple-800">
+                После: {[
+                  e.kp_after !== null ? `КП ${e.kp_after}` : null,
+                  e.pressure_after !== null ? `давл. ${e.pressure_after}` : null,
+                  e.pulse_after !== null ? `пульс ${e.pulse_after}` : null,
+                  e.hrv_after !== null ? `HRV ${e.hrv_after}` : null,
+                ].filter(Boolean).join(', ')}
+              </p>
+            )}
+
             {e.notes && <p className="text-sm text-purple-700">{e.notes}</p>}
           </div>
         ))}
