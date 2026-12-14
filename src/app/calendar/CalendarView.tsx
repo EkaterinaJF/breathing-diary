@@ -77,7 +77,7 @@ export default function CalendarView() {
   ]
 
   const rows = data.map(e => [
-    e.date, e.time || '',     e.duration_minutes ? `${Math.floor(e.duration_minutes / 60)}ч ${e.duration_minutes % 60}мин` : '',
+    e.date, e.time ? e.time.slice(0, 5) : '',     e.duration_minutes ? `${Math.floor(e.duration_minutes / 60)}ч ${e.duration_minutes % 60}мин` : '',
     e.events?.name || e.event_custom_text || '',
     e.practices?.name || '',
     e.kp_before ?? '', e.pressure_before ?? '', e.pulse_before ?? '', e.hrv_before ?? '',
