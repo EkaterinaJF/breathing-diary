@@ -12,7 +12,15 @@ export default function EditEntryPage() {
   const [message, setMessage] = useState('')
 
   useEffect(() => {
-    supabase.from('entries').select('*').eq('id', id).single().then(({ data }) => setEntry(data))
+    supabase.from('entries').select('*').eq('id', id).single().then(({ data }) => {
+      if (!data) return;
+      const totalMin = data.duration_minutes || 0;
+      setEntry({
+        ...data,
+        duration_hours: Math.floor(totalMin / 60).toString(),
+        duration_minutes: (totalMin % 60).toString(),
+      });
+    })
   }, [id])
 
   function update(field: string, value: string) {
@@ -24,7 +32,7 @@ export default function EditEntryPage() {
     const { error } = await supabase.from('entries').update({
       date: entry.date,
       time: entry.time || null,
-      duration: entry.duration || null,
+      duration_minutes: (Number(entry.duration_hours) * 60) + Number(entry.duration_minutes) || null,
       event_id: entry.event_id || null,
       event_custom_text: entry.event_custom_text || null,
       practice_id: entry.practice_id || null,
@@ -56,10 +64,30 @@ export default function EditEntryPage() {
   return (
     <main className="min-h-screen bg-violet-100 p-4">
       <div className="max-w-md mx-auto space-y-3 bg-white rounded-2xl shadow-sm p-4">
+        <button
+          onClick={() => router.push('/calendar')}
+          className="text-sm text-purple-950 underline mb-4"
+        >
+          ← Назад в календарь
+        </button>
         <h1 className="text-xl text-purple-950 font-bold">Запись</h1>
         <input type="date" value={entry.date || ''} onChange={e => update('date', e.target.value)} className={input} />
         <input type="time" value={entry.time || ''} onChange={e => update('time', e.target.value)} className={input} />
-        <input placeholder="Длительность" value={entry.duration || ''} onChange={e => update('duration', e.target.value)} className={input} />
+        <div className="flex items-center gap-2">
+          <input type="number" min="0" max="24" placeholder="0" value={entry.duration_hours || ''} onChange={e => {
+            let val = e.target.value;
+            if (Number(val) > 24) val = '24';
+            update('duration_hours', val);
+          }} className={input} />
+          <span className="text-sm text-gray-500">ч</span>
+          
+          <input type="number" min="0" max="59" placeholder="0" value={entry.duration_minutes || ''} onChange={e => {
+            let val = e.target.value;
+            if (Number(val) > 59) val = '59';
+            update('duration_minutes', val);
+          }} className={input} />
+          <span className="text-sm text-gray-500">мин</span>
+        </div>
         <input placeholder="Своё событие" value={entry.event_custom_text || ''} onChange={e => update('event_custom_text', e.target.value)} className={input} />
 
         <p className="text-xs text-gray-500">До</p>

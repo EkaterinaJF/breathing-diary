@@ -7,7 +7,7 @@ export default function NewEntryForm() {
   const router = useRouter()
   const searchParams = useSearchParams()
   const [form, setForm] = useState({
-    date: '', time: '', duration: '', event_id: '', event_custom_text: '',
+    date: '', time: '',   duration_hours: '', duration_minutes: '', event_id: '', event_custom_text: '',
     practice_id: '', kp_before: '', pressure_before: '', pulse_before: '', hrv_before: '',
     kp_after: '', pressure_after: '', pulse_after: '', hrv_after: '', notes: '',
   })
@@ -35,7 +35,7 @@ export default function NewEntryForm() {
       user_id: user.id,
       date: form.date,
       time: form.time || null,
-      duration: form.duration || null,
+      duration_minutes: (Number(form.duration_hours) * 60) + Number(form.duration_minutes) || null,
       event_id: form.event_id || null,
       event_custom_text: form.event_id ? null : (form.event_custom_text || null),
       practice_id: form.practice_id || null,
@@ -67,7 +67,21 @@ export default function NewEntryForm() {
         <h1 className="text-xl text-purple-950 font-bold">Новая запись</h1>
         <input type="date" value={form.date} onChange={e => update('date', e.target.value)} className={input} />
         <input type="time" value={form.time} onChange={e => update('time', e.target.value)} className={input} />
-        <input placeholder="Длительность" value={form.duration} onChange={e => update('duration', e.target.value)} className={input} />
+        <div className="flex items-center gap-2">
+          <input type="number" min="0" max="24" placeholder="0" value={form.duration_hours} onChange={e => {
+          let val = e.target.value;
+          if (Number(val) > 24) val = '24';
+          update('duration_hours', val);
+        }} className={input} />
+          <span className="text-sm text-gray-500">ч</span>
+          
+          <input type="number" min="0" max="59" placeholder="0" value={form.duration_minutes} onChange={e => {
+            let val = e.target.value;
+            if (Number(val) > 59) val = '59';
+            update('duration_minutes', val);
+          }} className={input} />
+          <span className="text-sm text-gray-500">мин</span>
+        </div>
 
         <select value={form.event_id} onChange={e => update('event_id', e.target.value)} className={input}>
           <option value="">— событие из списка —</option>
