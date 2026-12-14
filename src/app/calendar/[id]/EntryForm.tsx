@@ -92,7 +92,7 @@ export default function EditEntryPage() {
 
         <p className="text-xs text-gray-500">До</p>
         <div className="grid grid-cols-2 gap-2">
-          <input placeholder="KP" value={entry.kp_before ?? ''} onChange={e => update('kp_before', e.target.value)} className={input} />
+          <input placeholder="КП" value={entry.kp_before ?? ''} onChange={e => update('kp_before', e.target.value)} className={input} />
           <input placeholder="Давление" value={entry.pressure_before ?? ''} onChange={e => update('pressure_before', e.target.value)} className={input} />
           <input placeholder="Пульс" value={entry.pulse_before ?? ''} onChange={e => update('pulse_before', e.target.value)} className={input} />
           <input placeholder="HRV" value={entry.hrv_before ?? ''} onChange={e => update('hrv_before', e.target.value)} className={input} />
@@ -100,7 +100,7 @@ export default function EditEntryPage() {
 
         <p className="text-xs text-gray-500">После</p>
         <div className="grid grid-cols-2 gap-2">
-          <input placeholder="KP" value={entry.kp_after ?? ''} onChange={e => update('kp_after', e.target.value)} className={input} />
+          <input placeholder="КП" value={entry.kp_after ?? ''} onChange={e => update('kp_after', e.target.value)} className={input} />
           <input placeholder="Давление" value={entry.pressure_after ?? ''} onChange={e => update('pressure_after', e.target.value)} className={input} />
           <input placeholder="Пульс" value={entry.pulse_after ?? ''} onChange={e => update('pulse_after', e.target.value)} className={input} />
           <input placeholder="HRV" value={entry.hrv_after ?? ''} onChange={e => update('hrv_after', e.target.value)} className={input} />

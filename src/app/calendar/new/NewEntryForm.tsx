@@ -98,7 +98,7 @@ export default function NewEntryForm() {
 
         <p className="text-xs text-gray-500">До</p>
         <div className="grid grid-cols-2 gap-2">
-          <input placeholder="KP" value={form.kp_before} onChange={e => update('kp_before', e.target.value)} className={input} />
+          <input placeholder="КП" value={form.kp_before} onChange={e => update('kp_before', e.target.value)} className={input} />
           <input placeholder="Давление" value={form.pressure_before} onChange={e => update('pressure_before', e.target.value)} className={input} />
           <input placeholder="Пульс" value={form.pulse_before} onChange={e => update('pulse_before', e.target.value)} className={input} />
           <input placeholder="HRV" value={form.hrv_before} onChange={e => update('hrv_before', e.target.value)} className={input} />
@@ -106,7 +106,7 @@ export default function NewEntryForm() {
 
         <p className="text-xs text-gray-500">После</p>
         <div className="grid grid-cols-2 gap-2">
-          <input placeholder="KP" value={form.kp_after} onChange={e => update('kp_after', e.target.value)} className={input} />
+          <input placeholder="КП" value={form.kp_after} onChange={e => update('kp_after', e.target.value)} className={input} />
           <input placeholder="Давление" value={form.pressure_after} onChange={e => update('pressure_after', e.target.value)} className={input} />
           <input placeholder="Пульс" value={form.pulse_after} onChange={e => update('pulse_after', e.target.value)} className={input} />
           <input placeholder="HRV" value={form.hrv_after} onChange={e => update('hrv_after', e.target.value)} className={input} />

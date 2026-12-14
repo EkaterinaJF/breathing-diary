@@ -71,8 +71,8 @@ export default function CalendarView() {
 
   const headers = [
     'Дата', 'Время', 'Длительность', 'Событие', 'Практика',
-    'KP до', 'Давление до', 'Пульс до', 'HRV до',
-    'KP после', 'Давление после', 'Пульс после', 'HRV после',
+    'КП до', 'Давление до', 'Пульс до', 'HRV до',
+    'КП после', 'Давление после', 'Пульс после', 'HRV после',
     'Комментарий'
   ]
 
@@ -200,11 +200,21 @@ export default function CalendarView() {
             className="bg-white rounded-2xl shadow-sm p-4 space-y-1 cursor-pointer hover:shadow-md"
           >
             <p className="font-semibold text-purple-950">{e.time || '—'} · {e.events?.name || e.event_custom_text || 'Событие'}</p>
-            <p className="text-sm text-purple-700">
-              До: KP {e.kp_before ?? '—'}, давл. {e.pressure_before ?? '—'}, пульс {e.pulse_before ?? '—'}, HRV {e.hrv_before ?? '—'}
+            <p className="text-sm text-purple-800">
+              До: {[
+                e.kp_before !== null ? `КП ${e.kp_before}` : null,
+                e.pressure_before !== null ? `давл. ${e.pressure_before}` : null,
+                e.pulse_before !== null ? `пульс ${e.pulse_before}` : null,
+                e.hrv_before !== null ? `HRV ${e.hrv_before}` : null,
+              ].filter(Boolean).join(', ') || '—'}
             </p>
-            <p className="text-sm text-purple-700">
-              После: KP {e.kp_after ?? '—'}, давл. {e.pressure_after ?? '—'}, пульс {e.pulse_after ?? '—'}, HRV {e.hrv_after ?? '—'}
+            <p className="text-sm text-purple-800">
+              После: {[
+                e.kp_after !== null ? `КП ${e.kp_after}` : null,
+                e.pressure_after !== null ? `давл. ${e.pressure_after}` : null,
+                e.pulse_after !== null ? `пульс ${e.pulse_after}` : null,
+                e.hrv_after !== null ? `HRV ${e.hrv_after}` : null,
+              ].filter(Boolean).join(', ') || '—'}
             </p>
             {e.notes && <p className="text-sm text-purple-700">{e.notes}</p>}
           </div>
