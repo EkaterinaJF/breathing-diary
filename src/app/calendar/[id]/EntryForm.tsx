@@ -103,7 +103,19 @@ export default function EditEntryPage() {
         <p className="text-xs text-gray-500">До</p>
         <div className="grid grid-cols-2 gap-2">
           <input placeholder="КП" value={entry.kp_before ?? ''} onChange={e => update('kp_before', e.target.value)} className={input} />
-          <input placeholder="Давление" value={entry.pressure_before ?? ''} onChange={e => update('pressure_before', e.target.value)} className={input} />
+          <input 
+            placeholder="120/80" 
+            value={entry.pressure_before || ''} 
+            onChange={e => {
+              let val = e.target.value.replace(/[^0-9/]/g, '');
+              if (val.length === 3 && !val.includes('/')) val += '/';
+              const parts = val.split('/');
+              if (parts[0] && Number(parts[0]) > 250) parts[0] = '250';
+              if (parts[1] && Number(parts[1]) > 150) parts[1] = '150';
+              update('pressure_before', parts.join('/'));
+            }} 
+            className={input} 
+          />
           <input placeholder="Пульс" value={entry.pulse_before ?? ''} onChange={e => update('pulse_before', e.target.value)} className={input} />
           <input placeholder="HRV" value={entry.hrv_before ?? ''} onChange={e => update('hrv_before', e.target.value)} className={input} />
         </div>
@@ -111,7 +123,19 @@ export default function EditEntryPage() {
         <p className="text-xs text-gray-500">После</p>
         <div className="grid grid-cols-2 gap-2">
           <input placeholder="КП" value={entry.kp_after ?? ''} onChange={e => update('kp_after', e.target.value)} className={input} />
-          <input placeholder="Давление" value={entry.pressure_after ?? ''} onChange={e => update('pressure_after', e.target.value)} className={input} />
+          <input 
+            placeholder="120/80" 
+            value={entry.pressure_after || ''} 
+            onChange={e => {
+              let val = e.target.value.replace(/[^0-9/]/g, '');
+              if (val.length === 3 && !val.includes('/')) val += '/';
+              const parts = val.split('/');
+              if (parts[0] && Number(parts[0]) > 250) parts[0] = '250';
+              if (parts[1] && Number(parts[1]) > 150) parts[1] = '150';
+              update('pressure_after', parts.join('/'));
+            }} 
+            className={input} 
+          />
           <input placeholder="Пульс" value={entry.pulse_after ?? ''} onChange={e => update('pulse_after', e.target.value)} className={input} />
           <input placeholder="HRV" value={entry.hrv_after ?? ''} onChange={e => update('hrv_after', e.target.value)} className={input} />
         </div>

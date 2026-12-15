@@ -91,7 +91,19 @@ export default function NewEntryForm() {
         <p className="text-xs text-gray-500">До</p>
         <div className="grid grid-cols-2 gap-2">
           <input placeholder="КП" value={form.kp_before} onChange={e => update('kp_before', e.target.value)} className={input} />
-          <input placeholder="Давление" value={form.pressure_before} onChange={e => update('pressure_before', e.target.value)} className={input} />
+          <input 
+            placeholder="120/80" 
+            value={form.pressure_before} 
+            onChange={e => {
+              let val = e.target.value.replace(/[^0-9/]/g, '');
+              if (val.length === 3 && !val.includes('/')) val += '/';
+              const parts = val.split('/');
+              if (parts[0] && Number(parts[0]) > 250) parts[0] = '250';
+              if (parts[1] && Number(parts[1]) > 150) parts[1] = '150';
+              update('pressure_before', parts.join('/'));
+            }} 
+            className={input} 
+          />
           <input placeholder="Пульс" value={form.pulse_before} onChange={e => update('pulse_before', e.target.value)} className={input} />
           <input placeholder="HRV" value={form.hrv_before} onChange={e => update('hrv_before', e.target.value)} className={input} />
         </div>
@@ -99,7 +111,19 @@ export default function NewEntryForm() {
         <p className="text-xs text-gray-500">После</p>
         <div className="grid grid-cols-2 gap-2">
           <input placeholder="КП" value={form.kp_after} onChange={e => update('kp_after', e.target.value)} className={input} />
-          <input placeholder="Давление" value={form.pressure_after} onChange={e => update('pressure_after', e.target.value)} className={input} />
+          <input 
+            placeholder="120/80" 
+            value={form.pressure_after} 
+            onChange={e => {
+              let val = e.target.value.replace(/[^0-9/]/g, '');
+              if (val.length === 3 && !val.includes('/')) val += '/';
+              const parts = val.split('/');
+              if (parts[0] && Number(parts[0]) > 250) parts[0] = '250';
+              if (parts[1] && Number(parts[1]) > 150) parts[1] = '150';
+              update('pressure_after', parts.join('/'));
+            }} 
+            className={input} 
+          />
           <input placeholder="Пульс" value={form.pulse_after} onChange={e => update('pulse_after', e.target.value)} className={input} />
           <input placeholder="HRV" value={form.hrv_after} onChange={e => update('hrv_after', e.target.value)} className={input} />
         </div>
