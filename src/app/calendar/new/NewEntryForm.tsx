@@ -81,7 +81,7 @@ export default function NewEntryForm() {
         </div>
 
         <select value={form.event_id} onChange={e => update('event_id', e.target.value)} className={input}>
-          <option value="">— событие из списка —</option>
+          <option value="">— действие —</option>
           {events.map(ev => <option key={ev.id} value={ev.id}>{ev.name}</option>)}
         </select>
         {!form.event_id && (

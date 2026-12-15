@@ -139,13 +139,13 @@ export default function CalendarView() {
       </div>
         {/* Блок выгрузки */}
         <div className="bg-white rounded-2xl shadow-sm p-4 space-y-2">
-          <p className="text-sm text-purple-950 font-semibold">Выгрузка за период</p>
+          <p className="text-sm text-purple-950 font-semibold">Период</p>
           <div className="grid grid-cols-2 gap-2">
             <input type="date" value={exportFrom} onChange={e => setExportFrom(e.target.value)} className="border rounded-lg p-2 text-sm" />
             <input type="date" value={exportTo} onChange={e => setExportTo(e.target.value)} className="border rounded-lg p-2 text-sm" />
           </div>
           <button onClick={exportCSV} className="w-full bg-fuchsia-700 text-white py-3 rounded-2xl font-semibold">
-            Выгрузить в CSV
+            Скачать таблицу
           </button>
         </div>
         {/* Кнопка перехода к новой записи */}

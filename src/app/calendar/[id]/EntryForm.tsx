@@ -10,6 +10,11 @@ export default function EditEntryPage() {
   const router = useRouter()
   const [entry, setEntry] = useState<Entry | null>(null)
   const [message, setMessage] = useState('')
+  const [events, setEvents] = useState<{id:string;name:string}[]>([])
+
+  useEffect(() => {
+    supabase.from('events').select('id,name').eq('is_active', true).then(({ data }) => setEvents(data || []))
+  }, [])
 
   useEffect(() => {
     supabase.from('entries').select('*').eq('id', id).single().then(({ data }) => {
@@ -87,7 +92,13 @@ export default function EditEntryPage() {
           }} className={input} />
           <span className="text-sm text-gray-500">мин</span>
         </div>
-        <input placeholder="Своё событие" value={entry.event_custom_text || ''} onChange={e => update('event_custom_text', e.target.value)} className={input} />
+        <select value={entry.event_id || ''} onChange={e => update('event_id', e.target.value)} className={input}>
+          <option value="">— действие —</option>
+          {events.map(ev => <option key={ev.id} value={ev.id}>{ev.name}</option>)}
+        </select>
+        {!entry.event_id && (
+          <input placeholder="Своё событие" value={entry.event_custom_text || ''} onChange={e => update('event_custom_text', e.target.value)} className={input} />
+        )}
 
         <p className="text-xs text-gray-500">До</p>
         <div className="grid grid-cols-2 gap-2">
