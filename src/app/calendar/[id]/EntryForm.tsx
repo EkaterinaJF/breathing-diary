@@ -97,7 +97,7 @@ export default function EditEntryPage() {
           {events.map(ev => <option key={ev.id} value={ev.id}>{ev.name}</option>)}
         </select>
         {!entry.event_id && (
-          <input placeholder="Своё событие" value={entry.event_custom_text || ''} onChange={e => update('event_custom_text', e.target.value)} className={input} />
+          <input placeholder="Свой вариант" value={entry.event_custom_text || ''} onChange={e => update('event_custom_text', e.target.value)} className={input} />
         )}
 
         <p className="text-xs text-gray-500">До</p>

@@ -85,7 +85,7 @@ export default function NewEntryForm() {
           {events.map(ev => <option key={ev.id} value={ev.id}>{ev.name}</option>)}
         </select>
         {!form.event_id && (
-          <input placeholder="Своё событие" value={form.event_custom_text} onChange={e => update('event_custom_text', e.target.value)} className={input} />
+          <input placeholder="Свой вариант" value={form.event_custom_text} onChange={e => update('event_custom_text', e.target.value)} className={input} />
         )}
 
         <p className="text-xs text-gray-500">До</p>
